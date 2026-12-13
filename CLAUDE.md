@@ -30,6 +30,9 @@ More detail, read when relevant:
 ## Current state
 Done: task 00 (setup), task 01 (auth) and task 02 (My use cases: list, inline create/edit form in `UseCaseForm`, delete, `StatusBadge`; employees can edit only while status is `Idea`, enforced by the DB trigger). Task 04 (dashboard: `Dashboard`, `dashboardStats.js`, four cards in `components/dashboard/`, `ManagerRoute` on `/dashboard`) is built; skill `add-dashboard-card` now exists. Task 03 (manager `Review` page with status/department filters and per-row status + comment save) is built. Remaining: task 05 (final checks) and optional 06 (stretch). `.claude/skills/` holds only `add-dashboard-card`; `pre-pr-check` and `add-ai-tool` do not exist yet (run `npm run build` and `npm run lint` by hand). `GITHUB_URL` in `constants.js` is set to the real repo. `docs/tasks/00-setup.md` and `docs/DEPLOYMENT.md` say `VITE_SUPABASE_ANON_KEY`, but the code uses `VITE_SUPABASE_PUBLISHABLE_KEY` as in this file. `BrowserRouter` and `AuthProvider` wrap the app in `main.jsx`. `useAuth()` exposes `session, profile, profileError, loading, isManager, signUp, signIn, signOut`.
 
+## Look and feel
+Styling is Tailwind only, no extra libraries. Shared look lives in `src/index.css`: aurora gradient body, font Plus Jakarta Sans (Google Fonts link in `index.html`), and component classes `page`, `card`, `card-hover`, `input`, `label`, `btn-primary`, `btn-secondary`, `btn-link`, `chip`, `error-box`, `gradient-text`. Use these classes instead of repeating long utility strings. `AuthShell` wraps Login/Signup; `dashboard/Bar.jsx` draws the bars in dashboard cards.
+
 ## Environment variables
 Copy `.env.example` to `.env`. Values come from Supabase > Project Settings > API.
 - `VITE_SUPABASE_URL`

@@ -2,16 +2,17 @@ import { STATUSES } from '../lib/constants'
 
 // Same order as STATUSES: Idea, Testing, In use, Rejected
 const STYLES = [
-  'bg-slate-100 text-slate-700',
-  'bg-amber-100 text-amber-800',
-  'bg-green-100 text-green-800',
-  'bg-red-100 text-red-800',
+  { pill: 'bg-sky-100 text-sky-800', dot: 'bg-sky-500' },
+  { pill: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500' },
+  { pill: 'bg-emerald-100 text-emerald-800', dot: 'bg-emerald-500' },
+  { pill: 'bg-rose-100 text-rose-800', dot: 'bg-rose-500' },
 ]
 
 export default function StatusBadge({ status }) {
   const style = STYLES[STATUSES.indexOf(status)] ?? STYLES[0]
   return (
-    <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${style}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${style.pill}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
       {status}
     </span>
   )

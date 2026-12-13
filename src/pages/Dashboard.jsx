@@ -24,18 +24,20 @@ export default function Dashboard() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-5xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Dashboard</h1>
+    <div className="page">
+      <h1 className="page-title">Dashboard</h1>
+      <p className="mb-6 text-slate-500">How much time AI saves the company every week.</p>
 
-      {loading && <p className="text-slate-600">Loading...</p>}
-      {error && <p className="text-red-600">Error: {error}</p>}
+      {loading && <p className="text-slate-500">Loading...</p>}
+      {error && <p className="error-box">Error: {error}</p>}
       {!loading && !error && useCases.length === 0 && (
-        <p className="text-slate-600">No use cases yet, so there are no numbers to show.</p>
+        <p className="card text-slate-600">No use cases yet, so there are no numbers to show.</p>
       )}
 
       {!loading && !error && useCases.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">
           <StatCard
+            hero
             title="Total hours saved per week"
             value={`${formatHours(totalHoursInUse(useCases))} h`}
             subtitle="Use cases with status In use only"

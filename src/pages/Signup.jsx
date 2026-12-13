@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import AuthShell from '../components/AuthShell'
 
 export default function Signup() {
   const { session, loading, signUp } = useAuth()
@@ -22,55 +23,38 @@ export default function Signup() {
   }
 
   return (
-    <div className="mx-auto max-w-sm p-6">
-      <h1 className="mb-4 text-2xl font-bold">Sign up</h1>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <label className="block">
-          <span className="text-sm text-slate-700">Full name</span>
-          <input
-            type="text"
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
+    <AuthShell title="Join the team" subtitle="Create an account and log your first AI win.">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <label className="label">
+          Full name
+          <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="input" />
         </label>
-        <label className="block">
-          <span className="text-sm text-slate-700">Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
+        <label className="label">
+          Email
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
         </label>
-        <label className="block">
-          <span className="text-sm text-slate-700">Password (min 6 characters)</span>
+        <label className="label">
+          Password (min 6 characters)
           <input
             type="password"
             required
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+            className="input"
           />
         </label>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500 disabled:opacity-50"
-        >
+        {error && <p className="error-box">{error}</p>}
+        <button type="submit" disabled={submitting} className="btn-primary w-full">
           {submitting ? 'Creating account...' : 'Sign up'}
         </button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">
+      <p className="mt-5 text-center text-sm text-slate-600">
         Already have an account?{' '}
-        <Link to="/login" className="text-blue-600 underline">
+        <Link to="/login" className="btn-link">
           Log in
         </Link>
       </p>
-    </div>
+    </AuthShell>
   )
 }

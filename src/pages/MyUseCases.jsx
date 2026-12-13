@@ -46,16 +46,15 @@ export default function MyUseCases() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">My use cases</h1>
+    <div className="page max-w-3xl">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <div>
+          <h1 className="page-title">My use cases</h1>
+          <p className="text-slate-500">Every way AI helps you get work done.</p>
+        </div>
         {!editing && (
-          <button
-            type="button"
-            onClick={() => setEditing('new')}
-            className="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
-          >
-            New use case
+          <button type="button" onClick={() => setEditing('new')} className="btn-primary">
+            + New use case
           </button>
         )}
       </div>
@@ -69,36 +68,42 @@ export default function MyUseCases() {
         />
       )}
 
-      {error && <p className="mb-4 text-red-600">Error: {error}</p>}
-      {loading && <p className="text-slate-600">Loading...</p>}
+      {error && <p className="error-box mb-4">Error: {error}</p>}
+      {loading && <p className="text-slate-500">Loading...</p>}
       {!loading && !error && useCases.length === 0 && (
-        <p className="text-slate-600">No use cases yet</p>
+        <div className="card py-12 text-center">
+          <p className="text-4xl">🌱</p>
+          <p className="mt-2 text-lg font-bold">No use cases yet</p>
+          <p className="text-slate-500">Add your first one with the button above.</p>
+        </div>
       )}
 
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {useCases.map((uc) => (
-          <li key={uc.id} className="rounded border border-slate-200 bg-white p-4">
+          <li key={uc.id} className="card card-hover">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-semibold">{uc.title}</h2>
+              <h2 className="text-lg font-bold">{uc.title}</h2>
               <StatusBadge status={uc.status} />
             </div>
-            <p className="mt-1 text-sm text-slate-600">
-              {uc.ai_tool} · {uc.departments?.name ?? 'No department'} · {uc.hours_saved_per_week} h/week
-            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <span className="chip">🤖 {uc.ai_tool}</span>
+              <span className="chip">🏢 {uc.departments?.name ?? 'No department'}</span>
+              <span className="chip bg-violet-100 text-violet-700">⏱ {uc.hours_saved_per_week} h/week</span>
+            </div>
             {uc.manager_comment && (
-              <p className="mt-2 rounded bg-slate-50 p-2 text-sm">
-                <span className="font-medium">Manager comment:</span> {uc.manager_comment}
+              <p className="mt-3 rounded-xl border-l-4 border-violet-400 bg-violet-50 px-3 py-2 text-sm text-slate-700">
+                <span className="font-semibold text-violet-700">Manager comment:</span> {uc.manager_comment}
               </p>
             )}
-            <div className="mt-3 flex items-center gap-3 text-sm">
+            <div className="mt-4 flex items-center gap-4">
               {uc.status === STATUSES[0] ? (
-                <button type="button" onClick={() => setEditing(uc)} className="text-blue-600 underline">
+                <button type="button" onClick={() => setEditing(uc)} className="btn-link">
                   Edit
                 </button>
               ) : (
-                <span className="text-slate-500">Locked after review</span>
+                <span className="text-sm text-slate-400">🔒 Locked after review</span>
               )}
-              <button type="button" onClick={() => handleDelete(uc)} className="text-red-600 underline">
+              <button type="button" onClick={() => handleDelete(uc)} className="btn-link-danger">
                 Delete
               </button>
             </div>

@@ -1,31 +1,32 @@
 import StatCard from './StatCard'
+import Bar from './Bar'
 import { formatHours, topTools } from '../../lib/dashboardStats'
 
 export default function TopToolsCard({ useCases }) {
   const rows = topTools(useCases)
+  const max = Math.max(0, ...rows.map((r) => r.count))
   return (
     <StatCard title="Most used AI tools" subtitle="Use cases per tool (all statuses), hours are In use only">
       {rows.length === 0 ? (
-        <p className="mt-2 text-sm text-slate-500">No data</p>
+        <p className="mt-3 text-sm text-slate-500">No data</p>
       ) : (
-        <table className="mt-2 w-full text-sm">
-          <thead>
-            <tr className="text-left text-slate-500">
-              <th className="font-normal">Tool</th>
-              <th className="text-right font-normal">Use cases</th>
-              <th className="text-right font-normal">Hours/week</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.tool} className="border-t border-slate-100">
-                <td className="py-1">{row.tool}</td>
-                <td className="py-1 text-right font-semibold">{row.count}</td>
-                <td className="py-1 text-right">{formatHours(row.hours)} h</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="mt-3 space-y-3">
+          {rows.map((row, i) => (
+            <li key={row.tool}>
+              <div className="mb-1 flex items-center justify-between text-sm">
+                <span className="font-medium">
+                  {i === 0 && '🏆 '}
+                  {row.tool}
+                </span>
+                <span>
+                  <span className="font-extrabold">{row.count}</span>
+                  <span className="ml-2 text-slate-500">{formatHours(row.hours)} h/week</span>
+                </span>
+              </div>
+              <Bar value={row.count} max={max} className="from-pink-500 to-violet-500" />
+            </li>
+          ))}
+        </ul>
       )}
     </StatCard>
   )

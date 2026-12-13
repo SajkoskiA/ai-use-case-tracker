@@ -12,13 +12,13 @@ import Review from './pages/Review'
 
 function RootRedirect() {
   const { session, loading } = useAuth()
-  if (loading) return <p className="p-6 text-slate-600">Loading...</p>
+  if (loading) return <p className="page text-slate-500">Loading...</p>
   return <Navigate to={session ? '/my-use-cases' : '/login'} replace />
 }
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
         <Routes>

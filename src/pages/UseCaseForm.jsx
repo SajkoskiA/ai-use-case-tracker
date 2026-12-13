@@ -80,25 +80,25 @@ export default function UseCaseForm({ useCase, onSaved, onCancel }) {
     }
   }
 
-  const inputClass = 'mt-1 w-full rounded border border-slate-300 px-3 py-2'
+  const inputClass = 'input'
 
   return (
-    <form onSubmit={handleSubmit} className="mb-6 space-y-3 rounded border border-slate-200 bg-white p-4">
-      <h2 className="text-lg font-semibold">{useCase ? 'Edit use case' : 'New use case'}</h2>
+    <form onSubmit={handleSubmit} className="card mb-6 space-y-4">
+      <h2 className="text-xl font-extrabold">{useCase ? 'Edit use case' : 'New use case'}</h2>
 
       <label className="block">
-        <span className="text-sm text-slate-700">Title</span>
+        <span className="label">Title</span>
         <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
       </label>
 
       <label className="block">
-        <span className="text-sm text-slate-700">Problem it solves</span>
+        <span className="label">Problem it solves</span>
         <textarea rows={4} value={problem} onChange={(e) => setProblem(e.target.value)} className={inputClass} />
       </label>
 
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="text-sm text-slate-700">AI tool</span>
+          <span className="label">AI tool</span>
           <select value={aiTool} onChange={(e) => setAiTool(e.target.value)} className={inputClass}>
             {AI_TOOLS.map((tool) => (
               <option key={tool} value={tool}>
@@ -109,7 +109,7 @@ export default function UseCaseForm({ useCase, onSaved, onCancel }) {
         </label>
 
         <label className="block">
-          <span className="text-sm text-slate-700">Department</span>
+          <span className="label">Department</span>
           <select
             value={departmentId}
             onChange={(e) => setDepartmentId(e.target.value)}
@@ -126,7 +126,7 @@ export default function UseCaseForm({ useCase, onSaved, onCancel }) {
         </label>
 
         <label className="block">
-          <span className="text-sm text-slate-700">Hours saved per week</span>
+          <span className="label">Hours saved per week</span>
           <input
             type="number"
             min="0"
@@ -138,18 +138,18 @@ export default function UseCaseForm({ useCase, onSaved, onCancel }) {
         </label>
       </div>
 
-      {deptError && <p className="text-sm text-red-600">Could not load departments: {deptError}</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {deptError && <p className="error-box">Could not load departments: {deptError}</p>}
+      {error && <p className="error-box">{error}</p>}
 
       <div className="flex gap-2">
         <button
           type="submit"
           disabled={saving}
-          className="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500 disabled:opacity-50"
+          className="btn-primary"
         >
           {saving ? 'Saving...' : 'Save'}
         </button>
-        <button type="button" onClick={onCancel} className="rounded border border-slate-300 px-3 py-2">
+        <button type="button" onClick={onCancel} className="btn-secondary">
           Cancel
         </button>
       </div>
