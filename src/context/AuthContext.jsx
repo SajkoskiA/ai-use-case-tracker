@@ -83,11 +83,17 @@ export function AuthProvider({ children }) {
     return { error }
   }
 
+  // Still loading until we know the session AND (if logged in) the profile for that user.
+  // Without the profile check, a refresh on /review or /dashboard briefly looks like
+  // "not a manager" and ManagerRoute redirects away.
+  const loading =
+    !sessionReady || profileLoading || (!!userId && profile?.id !== userId && !profileError)
+
   const value = {
     session,
     profile,
     profileError,
-    loading: !sessionReady || profileLoading,
+    loading,
     isManager: profile?.role === 'manager',
     signUp,
     signIn,
