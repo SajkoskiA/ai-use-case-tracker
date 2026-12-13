@@ -23,6 +23,20 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment
+# Environment and secrets (keep only the template)
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Tool folders and local settings
+.netlify
+supabase/.temp
+supabase/.branches
+.claude/settings.local.json
+.vite
+coverage
+*.tsbuildinfo
+*.code-workspace
