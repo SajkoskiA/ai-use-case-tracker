@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"name": "client",
+			"path": "../../../../../Desktop/Brainster/Project 01/client"
+		},
+		{
+			"name": "docs",
+			"path": ".."
+		},
+		{
+			"name": "public",
+			"path": "../../public"
+		},
+		{
+			"name": "supabase",
+			"path": "../../supabase"
+		}
+	],
+	"settings": {}
+}
